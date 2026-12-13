@@ -251,17 +251,20 @@
                 <!-- Banner Identitas -->
                 <div class="bg-gradient-to-r from-primary-700 via-primary-600 to-emerald-600 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                        <div>
-                            <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold mb-3">
-                                <i class="fas fa-sparkles text-amber-300"></i>
-                                <span>CATATAN WALI KELAS SMART</span>
+                        <div class="flex items-start sm:items-center gap-4">
+                            <img id="dash-school-logo" src="" alt="Logo Sekolah" class="hidden w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain bg-white p-1.5 shadow-md shrink-0">
+                            <div>
+                                <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold mb-3">
+                                    <i class="fas fa-sparkles text-amber-300"></i>
+                                    <span>CATATAN WALI KELAS SMART</span>
+                                </div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1" id="dash-school-name">SD NEGERI CERDAS BANGSA</h2>
+                                <p class="text-primary-100 text-sm sm:text-base flex flex-wrap items-center gap-x-4 gap-y-1">
+                                    <span><i class="fas fa-user-tie mr-1.5"></i>Wali Kelas: <strong id="dash-teacher-name">Budi Santoso, S.Pd.</strong></span>
+                                    <span>•</span>
+                                    <span><i class="fas fa-door-open mr-1.5"></i>Kelas: <strong id="dash-class-name">IV (Empat)</strong></span>
+                                </p>
                             </div>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1" id="dash-school-name">SD NEGERI CERDAS BANGSA</h2>
-                            <p class="text-primary-100 text-sm sm:text-base flex flex-wrap items-center gap-x-4 gap-y-1">
-                                <span><i class="fas fa-user-tie mr-1.5"></i>Wali Kelas: <strong id="dash-teacher-name">Budi Santoso, S.Pd.</strong></span>
-                                <span>•</span>
-                                <span><i class="fas fa-door-open mr-1.5"></i>Kelas: <strong id="dash-class-name">IV (Empat)</strong></span>
-                            </p>
                         </div>
                         <div class="flex flex-wrap gap-3">
                             <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-4 py-3 min-w-[130px]">
@@ -460,6 +463,33 @@
                             <h3 class="font-bold text-primary-700 border-b border-slate-100 pb-2 flex items-center">
                                 <i class="fas fa-school mr-2"></i> Data Satuan Pendidikan
                             </h3>
+                            <!-- Upload Logo Sekolah -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-4">
+                                <div class="w-20 h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                                    <img id="preview-logo-sekolah" src="" alt="Logo Sekolah" class="hidden w-full h-full object-contain p-1">
+                                    <div id="placeholder-logo-sekolah" class="text-center text-slate-400 p-2">
+                                        <i class="fas fa-image text-2xl mb-1 block"></i>
+                                        <span class="text-[10px] leading-tight block">Belum ada logo</span>
+                                    </div>
+                                </div>
+                                <div class="flex-1 text-center sm:text-left space-y-2">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase">Logo Sekolah / Instansi</label>
+                                        <p class="text-[11px] text-slate-500">Format PNG/JPG/WEBP. Otomatis tampil di Dashboard & Kop Surat Cetak A4.</p>
+                                    </div>
+                                    <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                                        <label class="px-3 py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold rounded-lg cursor-pointer transition-all inline-flex items-center space-x-1.5 shadow-sm">
+                                            <i class="fas fa-upload"></i>
+                                            <span>Unggah Logo</span>
+                                            <input type="file" id="upload-logo-sekolah" accept="image/png, image/jpeg, image/webp" class="hidden" onchange="handleLogoUpload(event)">
+                                        </label>
+                                        <button type="button" id="btn-hapus-logo" onclick="removeSchoolLogo()" class="hidden px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold rounded-lg transition-all inline-flex items-center space-x-1">
+                                            <i class="fas fa-trash-can"></i>
+                                            <span>Hapus Logo</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Sekolah *</label>
                                 <input type="text" id="id-nama-sekolah" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm" placeholder="Contoh: SD Negeri 1 Harapan Bangsa">
@@ -1540,6 +1570,7 @@
         // Data Awal Default (Agar aplikasi langsung hidup dan mudah dicoba guru)
         const defaultData = {
             identitas: {
+                logoSekolah: "",
                 namaSekolah: "SD NEGERI 1 PURWAHARJA",
                 npsn: "20225123",
                 alamat: "Jl. Raya Brigjen M. Isa No. 12",
@@ -1851,6 +1882,32 @@
             document.getElementById('id-semester').value = id.semester || '1 (Ganjil)';
             document.getElementById('id-tanggal-cetak').value = id.tanggalCetak || '';
 
+            // Update Preview Logo di Form & Dashboard
+            const previewImg = document.getElementById('preview-logo-sekolah');
+            const placeholderLogo = document.getElementById('placeholder-logo-sekolah');
+            const btnHapusLogo = document.getElementById('btn-hapus-logo');
+            const dashLogo = document.getElementById('dash-school-logo');
+
+            if (id.logoSekolah) {
+                previewImg.src = id.logoSekolah;
+                previewImg.classList.remove('hidden');
+                placeholderLogo.classList.add('hidden');
+                btnHapusLogo.classList.remove('hidden');
+                if (dashLogo) {
+                    dashLogo.src = id.logoSekolah;
+                    dashLogo.classList.remove('hidden');
+                }
+            } else {
+                previewImg.src = '';
+                previewImg.classList.add('hidden');
+                placeholderLogo.classList.remove('hidden');
+                btnHapusLogo.classList.add('hidden');
+                if (dashLogo) {
+                    dashLogo.src = '';
+                    dashLogo.classList.add('hidden');
+                }
+            }
+
             // Update Header & Dashboard
             document.getElementById('mobile-header-school').textContent = id.namaSekolah;
             document.getElementById('sidebar-teacher-name').textContent = id.waliKelas;
@@ -1863,9 +1920,55 @@
             document.getElementById('dash-semester').textContent = id.semester;
         }
 
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast("File harus berupa gambar (PNG, JPG, atau WEBP).", "error");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Resize & kompresi ringan agar aman disimpan di LocalStorage
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 220;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    appData.identitas.logoSekolah = canvas.toDataURL('image/png');
+                    saveAppData();
+                    showToast("Logo sekolah berhasil diunggah & disimpan!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function removeSchoolLogo() {
+            appData.identitas.logoSekolah = "";
+            saveAppData();
+            showToast("Logo sekolah telah dihapus.");
+        }
+
         document.getElementById('form-identitas').addEventListener('submit', (e) => {
             e.preventDefault();
             appData.identitas = {
+                ...appData.identitas,
                 namaSekolah: document.getElementById('id-nama-sekolah').value.trim(),
                 npsn: document.getElementById('id-npsn').value.trim(),
                 alamat: document.getElementById('id-alamat').value.trim(),
@@ -2881,12 +2984,19 @@
         // =========================================================================
         function getPrintHeaderHTML(judulLaporan) {
             const id = appData.identitas;
+            const logoHTML = id.logoSekolah 
+                ? `<div style="width: 75px; text-align: left; vertical-align: middle;"><img src="${id.logoSekolah}" style="width: 68px; height: 68px; object-fit: contain;" /></div>` 
+                : '';
             return `
-                <div style="border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 16px; text-align: center;">
-                    <h2 style="margin: 0; font-size: 15pt; font-weight: bold; text-transform: uppercase;">${escapeHTML(id.namaSekolah)}</h2>
-                    <p style="margin: 2px 0; font-size: 10pt;">
-                        ${id.npsn ? `NPSN: ${escapeHTML(id.npsn)} • ` : ''}${escapeHTML(id.alamat)} ${escapeHTML(id.kecamatan)} ${escapeHTML(id.kabupaten)}
-                    </p>
+                <div style="border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+                    ${logoHTML}
+                    <div style="text-align: center; flex: 1;">
+                        <h2 style="margin: 0; font-size: 15pt; font-weight: bold; text-transform: uppercase;">${escapeHTML(id.namaSekolah)}</h2>
+                        <p style="margin: 2px 0; font-size: 10pt;">
+                            ${id.npsn ? `NPSN: ${escapeHTML(id.npsn)} • ` : ''}${escapeHTML(id.alamat)} ${escapeHTML(id.kecamatan)} ${escapeHTML(id.kabupaten)}
+                        </p>
+                    </div>
+                    ${id.logoSekolah ? `<div style="width: 75px;"></div>` : ''}
                 </div>
                 <div style="text-align: center; margin-bottom: 16px;">
                     <h3 style="margin: 0; font-size: 12pt; font-weight: bold; text-transform: uppercase; text-decoration: underline;">${escapeHTML(judulLaporan)}</h3>
